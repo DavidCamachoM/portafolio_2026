@@ -1,0 +1,53 @@
+    /* Watch Reel: Botón Magnético + Halo Sonoro & Countdown Overlay */
+    .halo-pulse {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 1px solid rgba(200, 255, 77, 0.45);
+      animation: pulseRing 2.2s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 6px;
+      border-radius: 2px;
+      background: #C8FF4D;
+    }
+    .eq-bar:nth-child(1) { animation: eq 0.8s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation: eq 0.6s ease-in-out 0.15s infinite; }
+    .eq-bar:nth-child(3) { animation: eq 0.95s ease-in-out 0.3s infinite; }
+    @keyframes eq {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+    #irisReelOverlay {
+      clip-path: circle(0% at 50% 50%);
+      opacity: 0;
+      pointer-events: none;
+      transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    #irisReelOverlay.is-open {
+      clip-path: circle(150% at 50% 50%);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .iris-letterbox {
+      height: 7.5vh;
+      background: #000;
+    }
+
+/* El desenfoque sobre video consume FPS */
+.reel-card .glass-pill { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Flechas del carrusel */
+.reel-nav { position: relative; }
+.reel-arrow { position: absolute; top: 45%; transform: translateY(-50%); z-index: 20; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 999px; color: #F4F4F0; background: rgba(10,10,10,.75);
+  border: 1px solid rgba(255,255,255,.2); cursor: pointer; transition: background .2s, color .2s; }
+.reel-arrow:hover, .reel-arrow:focus-visible { background: #F4F4F0; color: #0A0A0A; }
+.reel-arrow.is-prev { left: 12px; }
+.reel-arrow.is-next { right: 12px; }

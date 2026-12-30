@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth bg-[#050505] text-[#F4F4F0]">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Camacho — α / FP.</title>
+  <meta name="description" content="Portafolio audiovisual de David Camacho — Edición, VFX, CGI 3D, Color Grading y Motion Design en Chía / Bogotá, Colombia." />
+  <meta property="og:title" content="David Camacho — α / FP." />
+  <meta property="og:description" content="Audiovisual Artist, Editor, VFX & CGI. Beyond the frame." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="David Camacho — α / FP." />
+  <meta name="twitter:description" content="Audiovisual Artist, Editor, VFX & CGI. Beyond the frame." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/case-study.css">
+  <link rel="stylesheet" href="assets/css/software-stack.css">
+  <link rel="stylesheet" href="assets/css/watch-reel.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="bg-[#050505] text-[#F4F4F0] selection:bg-[#C8FF4D] selection:text-[#050505]">
+
+  <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[#C8FF4D] z-[80] pointer-events-none shadow-[0_0_10px_rgba(200,255,77,0.55)]"></div>
+
+  <div id="glass-toast" role="status" aria-live="polite" class="glass-pill rounded-full px-5 py-2.5 flex items-center gap-2.5 font-mono text-[11px] tracking-[0.16em] uppercase text-[#F4F4F0]">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]"></span>
+    <span id="glass-toast-text">Correo copiado</span>
+  </div>
+
+  <div id="magnetic-cursor" aria-hidden="true"></div>
+  <div class="grain"></div>
+
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="water-refract" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence id="water-turb" type="fractalNoise" baseFrequency="0.0035 0.0042" numOctaves="1" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="6" result="smoothNoise" />
+        <feDisplacementMap id="water-disp" in="SourceGraphic" in2="smoothNoise" scale="26" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div
+    id="water-lens"
+    aria-hidden="true"
+    style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 24;
+      pointer-events: none;
+      border-radius: 50%;
+      backdrop-filter: url(#water-refract) blur(0.6px) saturate(1.18) brightness(1.06);
+      -webkit-backdrop-filter: url(#water-refract) blur(0.6px) saturate(1.18) brightness(1.06);
+      transform: translate(-50%, -50%);
+      will-change: transform, width, height, opacity;
+    "
+  ></div>
+
+  <div id="droplet-stage" aria-hidden="true">
+    <canvas id="droplet-canvas"></canvas>
+  </div>
+
+  <div id="curtain" aria-hidden="true">
+    <div id="curtainBrand" class="font-mono text-sm tracking-[0.28em] uppercase text-[#F4F4F0]">
+      α <span class="text-white/30">/</span> FP<span class="text-[#C8FF4D]">.</span>
+    </div>
+  </div>
+
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 lg:px-12 py-5 pointer-events-none transition-all duration-500">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+      <a href="#hero" class="pointer-events-auto glass-pill rounded-full px-4 py-2 font-mono text-xs tracking-[0.18em] text-[#F4F4F0] flex items-center gap-1.5">
+        <span>α</span><span class="text-white/30">/</span><span>FP<span class="text-[#C8FF4D]">.</span></span>
+      </a>
+
+      <nav id="topNavPill" aria-label="Navegación" class="pointer-events-auto hidden md:flex items-center gap-1 glass-pill rounded-full px-2 py-1.5">
+        <span id="navActiveIndicator" style="width: 0; opacity: 0;"></span>
+        <a href="#about" data-section="about" class="nav-link px-3.5 py-1.5 rounded-full font-mono text-[10px] tracking-[0.16em] uppercase text-[#F4F4F0] hover:text-[#C8FF4D]">01 About</a>
+        <a href="#work" data-section="work" class="nav-link px-3.5 py-1.5 rounded-full font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">02 Lab</a>
+        <a href="#services" data-section="services" class="nav-link px-3.5 py-1.5 rounded-full font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">03 Servicios</a>
+        <a href="#contact" data-section="contact" class="nav-link px-3.5 py-1.5 rounded-full font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">04 Contact</a>
+      </nav>
+
+      <button type="button" onclick="openContactModal()" class="pointer-events-auto glass-pill rounded-full px-4 py-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#F4F4F0]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]"></span>
+        Online
+      </button>
+
+      <button id="mobileMenuBtn" type="button" onclick="toggleMobileDrawer()" aria-label="Abrir menú" class="pointer-events-auto md:hidden glass-pill rounded-full w-9 h-9 flex items-center justify-center text-[#F4F4F0]">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="fixed inset-0 z-[70] bg-black/80 backdrop-blur-2xl opacity-0 invisible pointer-events-none flex flex-col justify-between p-8 md:hidden">
+    <div class="flex items-center justify-between">
+      <span class="font-mono text-xs tracking-[0.18em] text-[#F4F4F0]">α <span class="text-white/30">/</span> FP<span class="text-[#C8FF4D]">.</span></span>
+      <button type="button" onclick="toggleMobileDrawer()" aria-label="Cerrar menú" class="glass-pill rounded-full w-10 h-10 flex items-center justify-center text-[#F4F4F0]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-6 font-display text-4xl tracking-[-0.03em]">
+      <a href="#about" onclick="toggleMobileDrawer()" class="text-[#F4F4F0] hover:text-[#C8FF4D] transition-colors"><span class="font-mono text-xs text-[#8A8A84] mr-3">01</span>About</a>
+      <a href="#work" onclick="toggleMobileDrawer()" class="text-[#F4F4F0] hover:text-[#C8FF4D] transition-colors"><span class="font-mono text-xs text-[#8A8A84] mr-3">02</span>Lab</a>
+      <a href="#services" onclick="toggleMobileDrawer()" class="text-[#F4F4F0] hover:text-[#C8FF4D] transition-colors"><span class="font-mono text-xs text-[#8A8A84] mr-3">03</span>Servicios</a>
+      <a href="#contact" onclick="toggleMobileDrawer()" class="text-[#F4F4F0] hover:text-[#C8FF4D] transition-colors"><span class="font-mono text-xs text-[#8A8A84] mr-3">04</span>Contact</a>
+    </nav>
+    <div class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8A8A84] pt-6 hairline-t">
+      Chía / Bogotá, CO — 2026
+    </div>
+  </div>
+
+  <main class="relative z-10">
+    <!-- 01 // HERO -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-32 pb-10 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-[1440px] w-full mx-auto flex-1 flex flex-col justify-center">
+        <p class="hero-fade font-mono text-[11px] tracking-[0.26em] uppercase text-[#8A8A84] mb-6">
+          01 // Audiovisual Artist / Editor / VFX / CGI
+        </p>
+
+        <h1 class="font-display font-medium uppercase text-[clamp(3.1rem,9.2vw,8.4rem)] leading-[0.87] tracking-[-0.045em] text-[#F4F4F0] max-w-5xl mix-blend-difference">
+          <span class="line-mask"><span class="line-inner hero-line">DAVID</span></span>
+          <span class="line-mask"><span class="line-inner hero-line">CAMACHO<span class="text-[#C8FF4D]">.</span></span></span>
+        </h1>
+
+        <div class="hero-fade mt-10 flex flex-wrap items-center gap-6">
+          <div id="magReelWrap" class="relative inline-block">
+            <div class="halo-pulse"></div>
+            <button type="button" onclick="openIrisShowreel(this)" data-cursor="REEL" class="glass-pill rounded-full px-7 py-4 flex items-center gap-3.5 cursor-pointer relative z-10">
+              <span class="flex items-end gap-[3px] h-4" aria-hidden="true">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </span>
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#F4F4F0]">Watch Reel</span>
+            </button>
+          </div>
+
+          <span class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84]">
+            Beyond the frame.
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-fade max-w-[1440px] w-full mx-auto pt-6 hairline-t flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-[#8A8A84]">
+        <a href="#about" class="hover:text-[#F4F4F0] transition-colors">Scroll to explore ↓</a>
+        <span>Chía / Bogotá, CO — 2026</span>
+      </div>
+    </section>
+
+    <!-- 02 // SOBRE MÍ -->
+    <section id="about" class="relative bg-[#050505]/80 py-28 sm:py-44 px-5 sm:px-8 lg:px-12 hairline-t">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-12">
+          <span>02 // About</span>
+          <span>Creative Soul / Technical Mind</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-7 flex items-center justify-center">
+            <div
+              id="about-droplet-anchor"
+              class="w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[420px] lg:h-[420px]"
+              >
+              <img src="assets/images/fotop.jpg" alt="David Camacho" class="about-photo" onerror="this.remove()" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 pb-2">
+            <h2 class="font-display font-medium text-3xl sm:text-5xl tracking-[-0.035em] leading-[1.05] text-[#F4F4F0]">
+              Sobre mí.
+            </h2>
+            <div class="mt-7 space-y-6 text-[#A3A3A0] text-base sm:text-lg leading-relaxed max-w-xl">
+              <p>Soy <strong class="font-semibold text-[#F4F4F0]">David Camacho</strong>, creador audiovisual en Chía, Colombia. Me enfoco en la <strong class="font-semibold text-[#F4F4F0]">edición</strong>, los <strong class="font-semibold text-[#F4F4F0]">efectos visuales</strong> y el <strong class="font-semibold text-[#F4F4F0]">motion design</strong>, combinando creatividad, tecnología y una obsesión por los detalles para contar <strong class="font-semibold text-[#F4F4F0]">historias</strong> que se sientan reales.</p>
+              <p>Siempre estoy explorando nuevas herramientas, aprendiendo y buscando llevar mis ideas más lejos. Entre la 3D, el cine y la música, encuentro mi forma de ver el mundo.</p>
+            </div>
+            <a href="#services" class="mt-10 inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase text-[#F4F4F0] hover:text-[#C8FF4D] transition-colors">
+              Conoce más <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // MI TRABAJO (9:16 Carousel + Inline Editorial Expansion) -->
+    <section id="work" class="relative bg-[#050505] py-28 sm:py-36 px-5 sm:px-8 lg:px-12 hairline-t">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-4">03 // Reel</p>
+            <h2 class="font-display font-medium text-4xl sm:text-6xl tracking-[-0.035em] text-[#F4F4F0]">
+              Mi trabajo.
+            </h2>
+          </div>
+
+          <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8A8A84]">
+            Clic para expandir · Pasa el cursor para pausar
+          </p>
+        </div>
+
+        <div class="reels-marquee-viewport">
+          <div id="reelTrack" class   ="reels-marquee-track">
+            <article class="reel-card shrink-0 w-[245px] sm:w-[285px] group cursor-pointer" data-case="Octava Club — Aftermovie">
+              <div class="reel-frame aspect-[9/16] relative overflow-hidden rounded-2xl bg-[#111] transition-shadow duration-300">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Octava Club" class="w-full h-full object-cover transition-transform duration-700 ease-out" />
+                <div class="absolute top-3 left-3 reel-live-badge glass-pill rounded-full px-3 py-1 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.16em] uppercase text-[#F4F4F0]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D] animate-pulse"></span>
+                  <span>Reproduciendo</span>
+                </div>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full glass-pill flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+                  </span>
+                </div>  
+                <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/15">
+                  <div class="reel-progress h-full bg-[#C8FF4D]"></div>
+                </div>
+              </div>
+              <div class="mt-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.14em]">
+                <span class="text-[#F4F4F0] uppercase">Octava Club</span>
+                <span class="text-[#8A8A84]">00:48</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- EXPANSIÓN INLINE (Panel editorial desplegable a todo ancho) -->
+        <div id="workInlinePanel" class="inline-panel" aria-live="polite">
+          <div class="inline-panel-inner">
+            <div class="inline-surface rounded-[28px] p-5 sm:p-8 lg:p-10">
+              <div class="flex flex-wrap items-start justify-between gap-5 pb-6 hairline-b">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.22em] uppercase text-[#C8FF4D]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]"></span>
+                      Edición Expandida
+                    </span>
+                    <span id="inlineCountBadge" class="glass-pill rounded-full px-3 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#F4F4F0]">01 / 03</span>
+                  </div>
+                  <h3 id="inlineTitle" class="font-display font-medium text-2xl sm:text-4xl lg:text-[2.7rem] leading-[1.05] tracking-[-0.035em] text-[#F4F4F0]">Octava Club — Aftermovie</h3>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="openContactModal()" class="glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#F4F4F0] hover:text-[#C8FF4D]">
+                    Cotizar →
+                  </button>
+                  <button type="button" onclick="closeInlineCaseStudy()" aria-label="Cerrar panel inline" class="glass-pill rounded-full w-10 h-10 inline-flex items-center justify-center text-[#F4F4F0] hover:text-[#C8FF4D]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+                <div class="lg:col-span-8">
+                  <div class="relative aspect-video rounded-2xl bg-black border border-white/12 overflow-hidden group shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
+                    <img id="inlineMainImg" src="" alt="" class="w-full h-full object-cover opacity-88 transition-all duration-500 group-hover:scale-[1.02]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-between p-5 sm:p-6">
+                      <div class="flex items-center justify-between gap-3">
+                        <span class="glass-pill rounded-full px-3.5 py-1 font-mono text-[9px] tracking-[0.18em] uppercase text-[#F4F4F0]/90">
+                          Master 4K · 24fps
+                        </span>
+                        <span id="inlineVideoDuration" class="glass-pill rounded-full px-3.5 py-1 font-mono text-[9px] tracking-[0.18em] uppercase text-[#C8FF4D]">
+                          00:48
+                        </span>
+                      </div>
+
+                      <div class="flex flex-col items-center text-center my-auto">
+                        <span class="w-15 h-15 w-14 h-14 rounded-full glass-pill flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-105">
+                          <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5 text-[#C8FF4D]"></i>
+                        </span>
+                        <p id="inlineVideoLabel" class="font-display text-lg sm:text-2xl tracking-[-0.02em] text-[#F4F4F0]">Video principal</p>
+                      </div>
+
+                      <div class="space-y-2">
+                        <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.18em] uppercase text-white/60">
+                          <span>Timeline Preview</span>
+                          <span id="inlineTimelinePct">34%</span>
+                        </div>
+                        <div class="inline-progress-track">
+                          <div id="inlineProgressFill" class="inline-progress-fill"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button id="inlinePrevBtn" type="button" onclick="stepInlineSlide(-1)" aria-label="Video anterior" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-pill flex items-center justify-center text-[#F4F4F0]">
+                      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button id="inlineNextBtn" type="button" onclick="stepInlineSlide(1)" aria-label="Video siguiente" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-pill flex items-center justify-center text-[#F4F4F0]">
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+
+                  <div class="mt-4 flex items-center justify-between gap-3">
+                    <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8A8A84]">Cortes de la campaña</span>
+                    <span class="font-mono text-[10px] tracking-[0.14em] text-[#8A8A84]">Selecciona una toma</span>
+                  </div>
+                  <div id="inlineThumbTrack" class="mt-2.5 flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+                </div>
+
+                <aside class="lg:col-span-4 flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-6 backdrop-blur-xl">
+                  <div>
+                    <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8A8A84] mb-5">Metadatos de producción</p>
+                    <dl class="divide-y divide-white/10 font-mono text-[10px] tracking-[0.15em] uppercase">
+                      <div class="py-3.5 flex items-baseline justify-between gap-4">
+                        <dt class="text-[#8A8A84]">Cliente</dt>
+                        <dd id="inlineMetaClient" class="text-[#F4F4F0] text-xs text-right">Octava Club</dd>
+                      </div>
+                      <div class="py-3.5 flex items-baseline justify-between gap-4">
+                        <dt class="text-[#8A8A84]">Año</dt>
+                        <dd id="inlineMetaYear" class="text-[#F4F4F0] text-xs text-right">2026</dd>
+                      </div>
+                      <div class="py-3.5 flex items-baseline justify-between gap-4">
+                        <dt class="text-[#8A8A84]">Rol</dt>
+                        <dd id="inlineMetaRole" class="text-[#F4F4F0] text-xs text-right">Edición / Color</dd>
+                      </div>
+                      <div class="py-3.5 flex items-baseline justify-between gap-4">
+                        <dt class="text-[#8A8A84]">Software</dt>
+                        <dd id="inlineMetaSoftware" class="text-[#C8FF4D] text-xs text-right">Premiere / DaVinci</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <p class="text-xs text-[#8A8A84] leading-relaxed font-light hairline-t pt-4">
+                    Pieza montada con t ransiciones rítmicas, balance cromático en espacio logarítmico y entrega multi-formato.
+                  </p>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-center">
+          <button id="soundToggle" type="button" onclick="toggleAudio()" class="glass-pill rounded-full px-5 py-2.5 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-[#F4F4F0]">
+            <span id="waveIcon" class="flex items-end gap-[3px] h-3.5 text-[#8A8A84]">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </span>
+            <span id="soundText">Ver con sonido</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT CONTRAST SECTION (#F2F0EC) -->
+    <section id="impact" class="relative bg-[#F2F0EC] text-[#050505] py-32 sm:py-44 px-5 sm:px-8 lg:px-12 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto">
+        <p class="impact-reveal font-mono text-[11px] tracking-[0.22em] uppercase text-[#050505]/50 mb-10">
+          Alcance orgánico
+        </p>
+
+        <div class="impact-reveal font-display font-medium text-[clamp(3rem,10vw,9.2rem)] leading-[0.9] tracking-[-0.045em] text-[#050505] tabular-nums">
+          +<span id="impactCounter">0</span>.
+        </div>
+
+        <p class="impact-reveal mt-5 font-mono text-xs tracking-[0.18em] uppercase text-[#050505]/60">
+          Visualizaciones en todos mis proyectos
+        </p>
+
+        <div class="impact-reveal mt-20 pt-10 border-t border-[#050505]/12 grid grid-cols-1 sm:grid-cols-3 gap-10">
+          <div>
+            <div class="font-display font-medium text-4xl sm:text-5xl tracking-[-0.03em]">+130</div>
+            <div class="mt-2 font-mono text-[11px] tracking-[0.2em] uppercase text-[#050505]/55">Proyectos</div>
+          </div>
+          <div class="sm:border-l sm:border-[#050505]/12 sm:pl-10">
+            <div class="font-display font-medium text-4xl sm:text-5xl tracking-[-0.03em]">+5</div>
+            <div class="mt-2 font-mono text-[11px] tracking-[0.2em] uppercase text-[#050505]/55">Años de experiencia</div>
+          </div>
+          <div class="sm:border-l sm:border-[#050505]/12 sm:pl-10">
+            <div class="font-display font-medium text-4xl sm:text-5xl tracking-[-0.03em]">∞</div>
+            <div class="mt-2 font-mono text-[11px] tracking-[0.2em] uppercase text-[#050505]/55">Ideas por crear</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES / MARCAS -->
+    <section class="relative bg-[#050505] py-16 border-b border-white/10 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-8">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84]">
+          Clientes &amp; Colaboraciones
+        </p>
+      </div>
+      <div class="relative overflow-hidden">
+        <div class="clients-track items-center gap-16 pr-16 text-[#F4F4F0]/45 font-display text-2xl sm:text-3xl tracking-[-0.03em] uppercase">
+          <span class="hover:text-[#F4F4F0] transition-colors">Octava Club</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Ichigo Ichie</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Sapiens Research</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Tanaka Sushi</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Feuer.Phonix</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Laripolloficial</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Octava Club</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Ichigo Ichie</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Sapiens Research</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Tanaka Sushi</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Feuer.Phonix</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+          <span class="hover:text-[#F4F4F0] transition-colors">Laripolloficial</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D]/60"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // PROYECTOS -->
+    <section class="relative bg-[#050505] py-32 sm:py-40 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-4">04 // Work</p>
+            <h2 class="font-display font-medium text-4xl sm:text-6xl tracking-[-0.035em] text-[#F4F4F0]">
+              Proyectos.
+            </h2>
+          </div>
+          <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8A8A84] hidden sm:inline">Archivo 2023—2026</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-14" role="tablist" aria-label="Filtrar proyectos">
+          <button type="button" data-filter="all" class="filter-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#C8FF4D] border-[#C8FF4D]/40">Todos</button>
+          <button type="button" data-filter="color" class="filter-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">Color Grading  &amp;  VFX  &amp; IA</button>
+          <button type="button" data-filter="vfx" class="filter-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">Reel</button>
+          <button type="button" data-filter="reels" class="filter-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">Subtitulos Dinamicos</button>
+          <button type="button" data-filter="motion" class="filter-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">VFX &amp; CGI</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 items-start">
+          <div class="parallax-col proj-item" data-speed="28" data-category="color">
+            <figure class="group cursor-pointer" data-cursor="PLAY" onclick="toggleProjectPlayback(this)">
+              <div class="aspect-[4/5] relative overflow-hidden rounded-xl bg-[#111]">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80" alt="Color & Grading" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="proj-live-badge absolute top-3 left-3 glass-pill rounded-full px-3 py-1 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.16em] uppercase text-[#F4F4F0]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D] animate-pulse"></span>
+                  <span>Reproduciendo</span>
+                </div>
+                <div class="proj-play-overlay absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-all duration-300 flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full glass-pill flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5 text-[#F4F4F0]"></i>
+                  </span>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/15">
+                  <div class="proj-progress h-full bg-[#C8FF4D]"></div>
+                </div>
+              </div>
+              <figcaption class="mt-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.14em]">
+                <span class="text-[#F4F4F0] uppercase">Ichigo Ichie</span>
+                <span class="text-[#8A8A84]">Color Grading  &amp;  VFX  &amp; IA</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="parallax-col proj-item lg:mt-16" data-speed="-22" data-category="vfx">
+            <figure class="group cursor-pointer" data-cursor="PLAY" onclick="toggleProjectPlayback(this)">
+              <div class="aspect-[4/5] relative overflow-hidden rounded-xl bg-[#111]">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="VFX & CGI" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="proj-live-badge absolute top-3 left-3 glass-pill rounded-full px-3 py-1 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.16em] uppercase text-[#F4F4F0]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D] animate-pulse"></span>
+                  <span>Reproduciendo</span>
+                </div>
+                <div class="proj-play-overlay absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-all duration-300 flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full glass-pill flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5 text-[#F4F4F0]"></i>
+                  </span>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/15">
+                  <div class="proj-progress h-full bg-[#C8FF4D]"></div>
+                </div>
+              </div>
+              <figcaption class="mt-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.14em]">
+                <span class="text-[#F4F4F0] uppercase">UrbinaCheryCars</span>
+                <span class="text-[#8A8A84]">Reel</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="parallax-col proj-item" data-speed="32" data-category="reels">
+            <figure class="group cursor-pointer" data-cursor="PLAY" onclick="toggleProjectPlayback(this)">
+              <div class="aspect-[4/5] relative overflow-hidden rounded-xl bg-[#111]">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Nightlife & Reels" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="proj-live-badge absolute top-3 left-3 glass-pill rounded-full px-3 py-1 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.16em] uppercase text-[#F4F4F0]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D] animate-pulse"></span>
+                  <span>Reproduciendo</span>
+                </div>
+                <div class="proj-play-overlay absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-all duration-300 flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full glass-pill flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5 text-[#F4F4F0]"></i>
+                  </span>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/15">
+                  <div class="proj-progress h-full bg-[#C8FF4D]"></div>
+                </div>
+              </div>
+              <figcaption class="mt-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.14em]">
+                <span class="text-[#F4F4F0] uppercase">Arq</span>
+                <span class="text-[#8A8A84]">Subtitulos Dinamicos</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="parallax-col proj-item lg:mt-20" data-speed="-26" data-category="motion">
+            <figure class="group cursor-pointer" data-cursor="PLAY" onclick="toggleProjectPlayback(this)">
+              <div class="aspect-[4/5] relative overflow-hidden rounded-xl bg-[#111]">
+                <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80" alt="Motion Design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div class="proj-live-badge absolute top-3 left-3 glass-pill rounded-full px-3 py-1 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.16em] uppercase text-[#F4F4F0]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D] animate-pulse"></span>
+                  <span>Reproduciendo</span>
+                </div>
+                <div class="proj-play-overlay absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-all duration-300 flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full glass-pill flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5 text-[#F4F4F0]"></i>
+                  </span>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/15">
+                  <div class="proj-progress h-full bg-[#C8FF4D]"></div>
+                </div>
+              </div>
+              <figcaption class="mt-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.14em]">
+                <span class="text-[#F4F4F0] uppercase">Feuer.Phonix</span>
+                <span class="text-[#8A8A84]">VFX &amp; CGI</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARADOR ANTES / DESPUÉS -->
+    <section id="grading" class="relative bg-[#050505] py-28 sm:py-36 px-5 sm:px-8 lg:px-12 hairline-t">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-4">Lab // Color &amp; VFX</p>
+            <h2 class="font-display font-medium text-4xl sm:text-6xl tracking-[-0.035em] text-[#F4F4F0]">
+              Antes / Después.
+            </h2>
+          </div>
+          <p class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8A8A84]">
+            Arrastra para comparar RAW vs. Final
+          </p>
+        </div>
+
+        <div id="ba-container" data-cursor="ARRASTRAR" class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden bg-[#111] border border-white/10">
+          <img
+            src="assets/images/p2.jpg"
+            alt="Material RAW antes del color grading"
+            draggable="false"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <span class="absolute top-5 left-5 z-10 glass-pill rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#F4F4F0]/80 pointer-events-none">
+            RAW / LOG
+          </span>
+
+          <div id="ba-after" class="absolute inset-0">
+            <img
+              src="assets/images/p1.jpg"
+              alt="Resultado final con color grading"
+              draggable="false"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-5 right-5 z-10 glass-pill rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#C8FF4D] pointer-events-none">
+              Final Grade
+            </span>
+          </div>
+
+          <div id="ba-handle" class="absolute top-0 bottom-0 w-px bg-white/80 z-20 -translate-x-1/2 pointer-events-none">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full glass-pill flex items-center justify-center text-[#F4F4F0]">
+              <i data-lucide="move-horizontal" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="mt-20 pt-14 hairline-t"> 
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-3">Lab // VFX Breakdown</p>
+              <h3 class="font-display font-medium text-2xl sm:text-4xl tracking-[-0.03em] text-[#F4F4F0]">
+                Construcción por capas.
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-layer="raw" class="bd-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">01 Plate Raw</button>
+              <button type="button" data-layer="track" class="bd-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8A8A84] hover:text-[#F4F4F0]">02 3D / Tracking</button>
+              <button type="button" data-layer="final" class="bd-btn glass-pill rounded-full px-4 py-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#C8FF4D] border-[#C8FF4D]/40">03 Composite Final</button>
+            </div>
+          </div>
+
+          <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden bg-[#111] border border-white/10">
+            <img
+              id="bd-img"
+              src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=85"
+              alt="Breakdown VFX por capas"
+              class="bd-layer w-full h-full object-cover"
+              style="filter: saturate(1.22) contrast(1.15) brightness(0.98);"
+            />
+            <div
+              id="bd-grid"
+              class="bd-layer absolute inset-0 pointer-events-none opacity-0"
+              style="background-image: linear-gradient(rgba(200,255,77,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(200,255,77,0.22) 1px, transparent 1px); background-size: 48px 48px;"
+            ></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4 pointer-events-none">
+              <span id="bd-badge" class="glass-pill rounded-full px-4 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#C8FF4D]">
+                03 // Composite Final
+              </span>
+              <span id="bd-note" class="hidden sm:inline font-mono text-[10px] tracking-[0.14em] uppercase text-[#F4F4F0]/80 bg-black/55 backdrop-blur-md px-3.5 py-1.5 rounded-full">
+                Integración de luz, atmósfera y color grading final
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>-->
+
+    <!-- 05 // SERVICIOS -->
+    <section id="services" class="relative bg-[#050505] py-28 sm:py-36 px-5 sm:px-8 lg:px-12 hairline-t">
+      <div class="max-w-[1440px] mx-auto">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-4">05 // Services</p>
+        <h2 class="font-display font-medium text-4xl sm:text-6xl tracking-[-0.035em] text-[#F4F4F0] mb-14">
+          Servicios.
+        </h2>
+
+        <div class="hairline-t hairline-b flex flex-col md:flex-row md:h-[340px]">
+          <div class="acc-item p-7 sm:p-9 flex flex-col justify-between cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=75" alt="" class="acc-bg absolute inset-0 w-full h-full object-cover pointer-events-none" />
+            <div class="relative z-10 flex items-start justify-between gap-4">
+              <h3 class="font-display font-medium text-xl sm:text-2xl tracking-[-0.02em] text-[#F4F4F0]">Edición &amp; Postproducción</h3>
+              <span class="acc-num font-mono text-[11px] text-[#8A8A84]">01</span>
+            </div>
+            <p class="acc-body relative z-10 text-sm text-[#F4F4F0]/80 max-w-md leading-relaxed font-light">
+              Montaje narrativo, ritmo, diseño sonoro y color grading cinematográfico para campañas, videoclips y piezas digitales.
+            </p>
+          </div>
+
+          <div class="acc-item p-7 sm:p-9 flex flex-col justify-between cursor-pointer">
+            <img src="assets/images/Captura de pantalla 2026-12-29 015524.png" alt="" class="acc-bg absolute inset-0 w-full h-full object-cover pointer-events-none" />
+            <div class="relative z-10 flex items-start justify-between gap-4">
+              <h3 class="font-display font-medium text-xl sm:text-2xl tracking-[-0.02em] text-[#F4F4F0]">VFX &amp; CGI 3D</h3>
+              <span class="acc-num font-mono text-[11px] text-[#8A8A84]">02</span>
+            </div>
+            <p class="acc-body relative z-10 text-sm text-[#F4F4F0]/80 max-w-md leading-relaxed font-light">
+              Composición digital, tracking 3D, simulaciones y entornos visuales integrados con realismo fotográfico.
+            </p>
+          </div>
+
+          <div class="acc-item p-7 sm:p-9 flex flex-col justify-between cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?auto=format&fit=crop&w=1000&q=75" alt="" class="acc-bg absolute inset-0 w-full h-full object-cover pointer-events-none" />
+            <div class="relative z-10 flex items-start justify-between gap-4">
+              <h3 class="font-display font-medium text-xl sm:text-2xl tracking-[-0.02em] text-[#F4F4F0]">Motion Design</h3>
+              <span class="acc-num font-mono text-[11px] text-[#8A8A84]">03</span>
+            </div>
+            <p class="acc-body relative z-10 text-sm text-[#F4F4F0]/80 max-w-md leading-relaxed font-light">
+              Tipografía cinética, identidad en movimiento y sistemas gráficos pensados para pantallas contemporáneas.
+            </p>
+          </div>
+
+          <div class="acc-item p-7 sm:p-9 flex flex-col justify-between cursor-pointer">
+            <img src="assets/images/DSC_0277.jpg" alt="" class="acc-bg absolute inset-0 w-full h-full object-cover pointer-events-none" />
+            <div class="relative z-10 flex items-start justify-between gap-4">
+              <h3 class="font-display font-medium text-xl sm:text-2xl tracking-[-0.02em] text-[#F4F4F0]">Fotografía</h3>
+              <span class="acc-num font-mono text-[11px] text-[#8A8A84]">04</span>
+            </div>
+            <p class="acc-body relative z-10 text-sm text-[#F4F4F0]/80 max-w-md leading-relaxed font-light">
+              Retrato editorial, dirección de luz y fotografía de producto con estética limpia y atemporal.
+            </p>
+          </div>
+        </div>
+
+        <!-- SOFTWARE STACK: Marquee Cinético + Ficha en Hover -->
+        <div class="mt-20 pt-12 hairline-t">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <span class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84]">
+              Software Stack
+            </span>
+            <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8A8A84]">
+              Pasa el cursor para pausar y ver uso
+            </span>
+          </div>
+
+          <div class="stack-marquee-wrap rounded-3xl border border-white/10 bg-white/[0.02] py-10 sm:py-12 overflow-hidden space-y-5">
+            <!-- Fila 1 (izquierda) -->
+            <div class="stack-marquee-viewport">
+              <div class="stack-marquee-track font-display font-semibold uppercase text-4xl sm:text-6xl lg:text-7xl tracking-[-0.035em] whitespace-nowrap">
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="DaVinci Resolve" data-stack-use="Color grading ACES, emulación de película 35mm y masterización 4K para comerciales y videoclips.">DaVinci Resolve</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="After Effects" data-stack-use="Motion graphics, tipografía cinética, rotoscopia, VFX y composición 2.5D para campañas digitales.">After Effects</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Blender / 3D" data-stack-use="Modelado 3D, simulaciones físicas, tracking de cámara y renders CGI fotorrealistas.">Blender / 3D</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="DaVinci Resolve" data-stack-use="Color grading ACES, emulación de película 35mm y masterización 4K para comerciales y videoclips.">DaVinci Resolve</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="After Effects" data-stack-use="Motion graphics, tipografía cinética, rotoscopia, VFX y composición 2.5D para campañas digitales.">After Effects</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Blender / 3D" data-stack-use="Modelado 3D, simulaciones físicas, tracking de cámara y renders CGI fotorrealistas.">Blender / 3D</span>
+              </div>
+            </div>
+
+            <!-- Fila 2 (derecha) -->
+            <div class="stack-marquee-viewport">
+              <div class="stack-marquee-track is-reverse font-display font-semibold uppercase text-4xl sm:text-6xl lg:text-7xl tracking-[-0.035em] whitespace-nowrap">
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Premiere Pro" data-stack-use="Montaje narrativo, ritmo musical, edición multicámara y entregas ágiles de reels y aftermovies.">Premiere Pro</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Maya" data-stack-use="Modelado y animación 3D, rigging de personajes, simulaciones, iluminación avanzada y renders fotorrealistas para producción audiovisual.">Maya</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Photoshop / Lightroom" data-stack-use="Retoque fotográfico profesional, composición digital, manipulación de imágenes, corrección de color y revelado RAW para fotografía editorial y comercial.">Photoshop / Lightroom</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Premiere Pro" data-stack-use="Montaje narrativo, ritmo musical, edición multicámara y entregas ágiles de reels y aftermovies.">Premiere Pro</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Maya" data-stack-use="Modelado y animación 3D, rigging de personajes, simulaciones, iluminación avanzada y renders fotorrealistas para producción audiovisual.">Maya</span>
+                <span class="stack-word cursor-pointer" data-cursor="VER" data-stack-name="Photoshop / Lightroom" data-stack-use="Retoque fotográfico profesional, composición digital, manipulación de imágenes, corrección de color y revelado RAW para fotografía editorial y comercial.">Photoshop / Lightroom</span>
+              </div>
+            </div>
+
+            <!-- Ficha reactiva en hover -->
+            <div class="px-6 sm:px-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span id="stackInspectorDot" class="w-2 h-2 rounded-full bg-white/25 transition-colors duration-300 shrink-0"></span>
+                <span id="stackInspectorTitle" class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8A8A84] transition-colors duration-300">
+                  Pipeline de Postproducción
+                </span>
+              </div>
+              <p id="stackInspectorDesc" class="text-xs sm:text-sm text-[#8A8A84] font-light sm:text-right max-w-xl transition-colors duration-300">
+                Pasa el cursor sobre cualquier software para ver en qué tipo de piezas lo utilizo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // MI PROCESO -->
+    <section id="process" class="relative bg-[#050505] py-28 sm:py-36 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-[1440px] mx-auto">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-4">06 // Process</p>
+        <h2 class="font-display font-medium text-4xl sm:text-6xl tracking-[-0.035em] text-[#F4F4F0] mb-16">
+          Mi proceso.
+        </h2>
+
+        <div class="relative">
+          <div class="hidden lg:block h-px w-full bg-white/10 mb-10"></div>
+          <div id="processLine" class="hidden lg:block h-px bg-[#C8FF4D] origin-left scale-x-0 absolute top-0 left-0 w-full"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+              <span class="font-mono text-[11px] tracking-[0.2em] text-[#C8FF4D]">01</span>
+              <h3 class="font-display font-medium text-xl text-[#F4F4F0] mt-4">Planeación &amp; Concepto</h3>
+              <p class="text-sm text-[#8A8A84] mt-2 leading-relaxed font-light">Dirección creativa, referencias y narrativa visual.</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] tracking-[0.2em] text-[#C8FF4D]">02</span>
+              <h3 class="font-display font-medium text-xl text-[#F4F4F0] mt-4">Producción &amp; Captura</h3>
+              <p class="text-sm text-[#8A8A84] mt-2 leading-relaxed font-light">Rodaje cinematográfico con luz y movimiento preciso.</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] tracking-[0.2em] text-[#C8FF4D]">03</span>
+              <h3 class="font-display font-medium text-xl text-[#F4F4F0] mt-4">Postproducción &amp; Diseño</h3>
+              <p class="text-sm text-[#8A8A84] mt-2 leading-relaxed font-light">Montaje, VFX, color grading y diseño sonoro.</p>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] tracking-[0.2em] text-[#C8FF4D]">04</span>
+              <h3 class="font-display font-medium text-xl text-[#F4F4F0] mt-4">Entrega Final</h3>
+              <p class="text-sm text-[#8A8A84] mt-2 leading-relaxed font-light">Masters optimizados para cine, web y redes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 // PLANES / PRECIOS 
+    <section id="plans" class="relative bg-[#050505] py-28 sm:py-40 px-5 sm:px-8 lg:px-12 hairline-t overflow-hidden">
+      <div class="max-w-[1440px] mx-auto">
+        <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-10 text-center">07 // Plans</p>
+
+        <div class="flex items-center justify-between gap-4 mb-10 px-2">
+          <h2 id="splitLeft" class="font-display font-medium uppercase text-[clamp(2.4rem,6.5vw,5.6rem)] tracking-[-0.04em] leading-none text-[#F4F4F0] will-change-transform">
+            PLANES
+          </h2>
+          <span class="font-mono text-xs text-[#8A8A84] hidden sm:inline">/</span>
+          <h2 id="splitRight" class="font-display font-medium uppercase text-[clamp(2.4rem,6.5vw,5.6rem)] tracking-[-0.04em] leading-none text-[#F4F4F0] will-change-transform">
+            PRECIOS
+          </h2>
+        </div>
+
+        <div id="landscapeWindow" class="relative w-full aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-[#111]">
+          <img
+            id="landscapeImg"
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85"
+            alt="Mountain landscape"
+            class="w-full h-full object-cover scale-115 will-change-transform"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 hairline-t hairline-b">
+          <button type="button" class="plan-btn bg-[#050505] p-7 text-left transition-colors hover:bg-[#0d0d0d]" data-plan="Básico">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-medium text-lg text-[#F4F4F0]">Básico</span>
+              <span class="plan-indicator w-1.5 h-1.5 rounded-full bg-white/20"></span>
+            </div>
+            <p class="text-sm text-[#8A8A84] font-light">Piezas ágiles y contenido vertical para redes.</p>
+          </button>
+
+          <button type="button" class="plan-btn bg-[#050505] p-7 text-left transition-colors hover:bg-[#0d0d0d]" data-plan="Profesional">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-medium text-lg text-[#F4F4F0]">Profesional</span>
+              <span class="plan-indicator w-1.5 h-1.5 rounded-full bg-white/20"></span>
+            </div>
+            <p class="text-sm text-[#8A8A84] font-light">Edición avanzada, color y motion graphics.</p>
+          </button>
+
+          <button type="button" class="plan-btn bg-[#050505] p-7 text-left transition-colors hover:bg-[#0d0d0d]" data-plan="Premium">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-medium text-lg text-[#F4F4F0]">Premium</span>
+              <span class="plan-indicator w-1.5 h-1.5 rounded-full bg-white/20"></span>
+            </div>
+            <p class="text-sm text-[#8A8A84] font-light">Producción completa con VFX y CGI 3D.</p>
+          </button>
+
+          <button type="button" class="plan-btn active bg-[#0f0f0f] p-7 text-left transition-colors hover:bg-[#141414]" data-plan="A medida">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-medium text-lg text-[#F4F4F0]">A medida</span>
+              <span class="plan-indicator w-1.5 h-1.5 rounded-full bg-[#C8FF4D]"></span>
+            </div>
+            <p class="text-sm text-[#8A8A84] font-light">Cuéntame tu idea y armamos el alcance exacto.</p>
+          </button>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <button type="button" onclick="openContactModal()" class="glass-pill rounded-full px-7 py-3 font-mono text-[11px] tracking-[0.2em] uppercase text-[#F4F4F0]">
+            Solicitar plan: <span id="activePlanLabel" class="text-[#C8FF4D]">A medida</span> →
+          </button>
+        </div>
+      </div>
+    </section>-->
+
+    <!-- CLOSING CTA & FOOTER -->
+    <footer id="contact" class="relative bg-[#050505] pt-32 sm:pt-44 pb-12 px-5 sm:px-8 lg:px-12 hairline-t overflow-hidden">
+      <div class="max-w-[1440px] mx-auto relative">
+        <div class="max-w-4xl">
+          <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#8A8A84] mb-8">08 // Contact</p>
+          <h2 class="font-display font-medium uppercase text-[clamp(2.4rem,6.6vw,5.8rem)] leading-[0.94] tracking-[-0.04em] text-[#F4F4F0]">
+            ¿HABLAMOS DE TU PRÓXIMO VIDEO?
+          </h2>
+
+          <div class="mt-12 flex flex-wrap items-center gap-4">
+            <a href="https://www.instagram.com/feuer.art/" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-8 py-4 inline-flex items-center gap-4 font-mono text-xs tracking-[0.2em] uppercase text-[#F4F4F0] group">
+              <span>Contáctame</span>
+              <span class="text-[#C8FF4D] transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+
+            <button type="button" onclick="copyEmail()" class="glass-pill rounded-full px-6 py-4 inline-flex items-center gap-3 font-mono text-xs tracking-[0.16em] uppercase text-[#F4F4F0]/90 hover:text-[#F4F4F0]">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-[#C8FF4D]"></i>
+              <span>Copiar email</span>
+            </button>
+
+            <a id="whatsappCta" href="https://wa.me/573208968558?text=Hola%20David%2C%20quiero%20cotizar%20un%20proyecto%20audiovisual%20(Plan%20A%20medida)." target="_blank" rel="noreferrer" class="glass-pill rounded-full px-6 py-4 inline-flex items-center gap-3 font-mono text-xs tracking-[0.16em] uppercase text-[#F4F4F0]/90 hover:text-[#C8FF4D]">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-24 pt-8 hairline-t flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8A8A84]">
+          <span>α / FP<span class="text-[#C8FF4D]">.</span> · DAVID CAMACHO · 2026</span>
+          <a href="#hero" class="glass-pill rounded-full px-4 py-2 text-[10px] tracking-[0.18em] text-[#F4F4F0] hover:text-[#C8FF4D] inline-flex items-center gap-2">
+            <span>Volver arriba</span>
+            <span>↑</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- REEL MODAL (Showreel & Archivo 04) -->
+  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 backdrop-blur-xl p-4 sm:p-6">
+    <div class="w-full max-w-3xl bg-[#0a0a0c]/90 border border-white/15 rounded-3xl p-5 sm:p-8 relative shadow-[0_30px_100px_-20px_rgba(0,0,0,0.9)] backdrop-blur-2xl max-h-[92vh] overflow-y-auto no-scrollbar">
+      <button type="button" onclick="closeModal('reelModal')" aria-label="Cerrar" class="absolute top-5 right-5 w-10 h-10 rounded-full glass-pill flex items-center justify-center text-[#F4F4F0] z-10">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-3 mb-2 pr-12">
+        <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C8FF4D]">Case Study // Colección</p>
+        <span id="reelCountBadge" class="glass-pill rounded-full px-3 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#F4F4F0]">01 / 01</span>
+      </div>
+      <h3 id="reelTitle" class="font-display font-medium text-2xl sm:text-3xl tracking-[-0.03em] text-[#F4F4F0] mb-5 pr-12">Showreel 2026</h3>
+
+      <div class="relative aspect-video rounded-2xl bg-black border border-white/10 overflow-hidden group">
+        <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover opacity-80 transition-all duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex flex-col items-center justify-center p-6 text-center">
+          <span class="w-14 h-14 rounded-full glass-pill flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-105">
+            <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5 text-[#C8FF4D]"></i>
+          </span>
+          <p id="modalVideoLabel" class="font-display text-lg text-[#F4F4F0]">Video principal</p>
+          <p id="modalVideoDuration" class="font-mono text-[10px] tracking-[0.2em] uppercase text-[#8A8A84] mt-1">00:48 · 4K Master</p>
+        </div>
+
+        <button id="modalPrevBtn" type="button" onclick="stepModalSlide(-1)" aria-label="Video anterior" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-pill flex items-center justify-center text-[#F4F4F0] opacity-85 hover:opacity-100">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button id="modalNextBtn" type="button" onclick="stepModalSlide(1)" aria-label="Video siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-pill flex items-center justify-center text-[#F4F4F0] opacity-85 hover:opacity-100">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="modalCarouselWrap" class="mt-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-[#8A8A84]">Videos de esta marca</span>
+          <span class="font-mono text-[10px] tracking-[0.14em] text-[#8A8A84]">Selecciona para reproducir</span>
+        </div>
+        <div id="modalThumbTrack" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div class="mt-6 pt-5 hairline-t grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-[10px] tracking-[0.14em] uppercase">
+        <div>
+          <span class="text-[#8A8A84] block mb-1">Cliente</span>
+          <span id="metaClient" class="text-[#F4F4F0]">David Camacho</span>
+        </div>
+        <div>
+          <span class="text-[#8A8A84] block mb-1">Año</span>
+          <span id="metaYear" class="text-[#F4F4F0]">2026</span>
+        </div>
+        <div>
+          <span class="text-[#8A8A84] block mb-1">Rol</span>
+          <span id="metaRole" class="text-[#F4F4F0]">Dirección / VFX</span>
+        </div>
+        <div>
+          <span class="text-[#8A8A84] block mb-1">Software</span>
+          <span id="metaSoftware" class="text-[#C8FF4D]">DaVinci / AE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-5">
+    <div class="w-full max-w-lg bg-[#0d0d0d] border border-white/10 rounded-2xl p-6 sm:p-8 relative">
+      <button type="button" onclick="closeModal('contactModal')" aria-label="Cerrar" class="absolute top-5 right-5 w-9 h-9 rounded-full glass-pill flex items-center justify-center text-[#F4F4F0]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#8A8A84] mb-2">Nuevo proyecto</p>
+      <h3 class="font-display font-medium text-2xl text-[#F4F4F0] mb-6">Cuéntame tu idea.</h3>
+
+      <form id="inquiryForm" class="space-y-4">
+        <input type="text" required placeholder="Nombre o marca" class="w-full bg-transparent hairline-b py-3 text-sm text-[#F4F4F0] placeholder-white/30 focus:outline-none focus:border-[#C8FF4D]" />
+        <input type="email" required placeholder="Correo electrónico" class="w-full bg-transparent hairline-b py-3 text-sm text-[#F4F4F0] placeholder-white/30 focus:outline-none focus:border-[#C8FF4D]" />
+        <input id="planField" type="text" value="A medida" class="w-full bg-transparent hairline-b py-3 text-sm text-[#C8FF4D] focus:outline-none" />
+        <textarea rows="3" required placeholder="Breve descripción del proyecto" class="w-full bg-transparent hairline-b py-3 text-sm text-[#F4F4F0] placeholder-white/30 focus:outline-none focus:border-[#C8FF4D] resize-none"></textarea>
+
+        <button type="submit" class="mt-4 w-full rounded-full bg-[#F4F4F0] text-[#050505] py-3.5 font-mono text-[11px] tracking-[0.2em] uppercase hover:bg-[#C8FF4D] transition-colors">
+          Enviar mensaje
+        </button>
+        <p id="formDone" class="hidden text-center font-mono text-[11px] text-[#C8FF4D] pt-2">
+          Mensaje recibido. Te responderé pronto.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- IRIS SHOWREEL OVERLAY (Transición circular 2.39:1) -->
+  <div id="irisReelOverlay" class="fixed inset-0 z-[85] bg-black flex flex-col justify-between" aria-hidden="true">
+    <div class="iris-letterbox flex items-center justify-between px-6 sm:px-10 font-mono text-[10px] tracking-[0.2em] uppercase text-white/60">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#C8FF4D] animate-pulse"></span>
+        <span class="text-[#C8FF4D]">SHOWREEL // 2026</span>
+      </div>
+      <button type="button" onclick="closeIrisShowreel()" class="glass-pill rounded-full px-4 py-1.5 text-[#F4F4F0] hover:text-[#C8FF4D] cursor-pointer">
+        EXIT [ESC]
+      </button>
+    </div>
+
+    <div class="relative flex-1 overflow-hidden bg-[#0a0a0c] flex items-center justify-center">
+      <img id="irisMainImg" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85" alt="David Camacho Showreel 2026" class="w-full h-full object-cover opacity-0" />
+      <div class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center text-center p-6">
+        <div id="irisCenterUI"></div>
+      </div>
+    </div>
+
+    <div class="iris-letterbox flex items-center justify-between px-6 sm:px-10 font-mono text-[10px] tracking-[0.2em] uppercase text-white/50">
+      <span>2.39:1 CINEMATIC MASTER</span>
+      <span>4K · 24FPS · REC.709</span>
+    </div>
+  </div>
+
+  <script src="assets/js/data/videos.js"></script>
+  <script src="assets/js/components/reels.js"></script>
+  <script src="assets/js/core/setup.js"></script>
+  <script src="assets/js/effects/water-droplet.js"></script>
+  <script src="assets/js/effects/magnetic-cursor.js"></script>
+  <script src="assets/js/effects/intro-animations.js"></script>
+  <script src="assets/js/components/audio.js"></script>
+  <script src="assets/js/components/media.js"></script>
+  <script src="assets/js/components/services-plans.js"></script>
+  <script src="assets/js/effects/scroll-effects.js"></script>
+  <script src="assets/js/data/case-studies.js"></script>
+  <script src="assets/js/components/work-gallery.js"></script>
+  <script src="assets/js/components/reel-arrows.js"></script>
+  <script src="assets/js/components/ui-controls.js"></script>
+  <script src="assets/js/components/navigation.js"></script>
+  <script src="assets/js/components/modals.js"></script>
+  <script src="assets/js/components/showreel.js"></script>
+  <script src="assets/js/components/video-player.js"></script>
+  <script src="assets/js/components/about-photo.js"></script>
+</body>
+</html>

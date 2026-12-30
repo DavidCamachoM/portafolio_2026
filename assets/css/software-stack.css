@@ -1,0 +1,57 @@
+    /* Software Stack: Marquee Cinético Outline + Ficha en Hover */
+    .stack-marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+    .stack-marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 2.75rem;
+      width: max-content;
+      animation: stackScrollLeft 28s linear infinite;
+      will-change: transform;
+    }
+    .stack-marquee-track.is-reverse {
+      animation: stackScrollRight 32s linear infinite;
+    }
+    .stack-marquee-wrap:hover .stack-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes stackScrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes stackScrollRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .stack-word {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(244, 244, 240, 0.34);
+      transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stack-word::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #C8FF4D;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stack-word:hover {
+      color: #F4F4F0;
+      -webkit-text-stroke-color: #F4F4F0;
+      transform: translateY(-2px);
+    }
+    .stack-word:hover::after {
+      opacity: 1;
+      transform: scale(1);
+    }
